@@ -1,16 +1,21 @@
 import { PokemonClient } from 'pokenode-ts'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 function App() {
     const api = new PokemonClient()
 
+    const [pokemon, setPokemon] = useState<string>()
+
     useEffect(() => {
         api.getPokemonByName('luxray')
-            .then(data => console.log(data.name)) // will output "Luxray"
+            .then(data => {
+                setPokemon(data.name)
+                console.log(data.name)
+            })
             .catch(error => console.error(error))
     }, [])
 
-    return <></>
+    return <>{pokemon}</>
 }
 
 export default App
