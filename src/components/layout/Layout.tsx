@@ -2,29 +2,28 @@ import NavItem from './NavItem'
 
 const navItems = [
     {
-        name: 'Home',
-        icon: '',
-        link: ''
-    },
-    {
         name: 'Pokédex',
-        icon: '',
-        link: ''
+        icon: '/images/closed-pokedex.svg',
+        iconOpen: '/images/open-pokedex.svg',
+        link: '/pokedex'
     },
     {
         name: 'Mapa',
-        icon: '',
-        link: ''
+        icon: '/images/map.svg',
+        iconOpen: '',
+        link: '/map'
     }
 ] as const
 
+// bg-[#2b71b2] border-[#ddbf50]
+
 function Layout() {
     return (
-        <div className='bg-[#2b71b2] h-3/4 w-2/3 border-[#ddbf50] border-double border-8 rounded-md shadow-2xl shadow-black'>
-            <nav className='p-2 h-full'>
-                <ul className='space-x-5 h-full flex justify-around'>
+        <div>
+            <nav>
+                <ul className='space-x-16 flex justify-start items-center'>
                     {navItems.map(item => (
-                        <NavItem name={item.name} icon={item.icon} />
+                        <NavItem name={item.name} icon={item.icon} link={item.link} iconOpen={item.iconOpen} />
                     ))}
                 </ul>
             </nav>
