@@ -9,8 +9,8 @@ const navItems = [
     },
     {
         name: 'Mapa',
-        icon: '/images/map.svg',
-        iconOpen: '',
+        icon: '/images/map-open.svg',
+        iconOpen: '/images/map-closed.svg',
         link: '/map'
     }
 ] as const
