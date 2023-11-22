@@ -1,3 +1,4 @@
+import { Info } from 'lucide-react'
 import NavItem from './NavItem'
 
 const navItems = [
@@ -15,18 +16,23 @@ const navItems = [
     }
 ] as const
 
-// bg-[#2b71b2] border-[#ddbf50]
+// bg-[#2b71b2]public/images/map.svg]
 
 function Layout() {
     return (
         <div>
-            <nav>
-                <ul className='space-x-16 flex justify-start items-center'>
-                    {navItems.map(item => (
-                        <NavItem name={item.name} icon={item.icon} link={item.link} iconOpen={item.iconOpen} />
-                    ))}
-                </ul>
-            </nav>
+            <div className='flex items-center justify-between'>
+                <nav>
+                    <ul className='space-x-16 flex justify-start items-center'>
+                        {navItems.map(item => (
+                            <NavItem name={item.name} icon={item.icon} link={item.link} iconOpen={item.iconOpen} />
+                        ))}
+                    </ul>
+                </nav>
+                <div>
+                    <Info height={'50px'} width={'50px'} className=' rounded-full bg-yellow-500 text-blue-800' />
+                </div>
+            </div>
         </div>
     )
 }
