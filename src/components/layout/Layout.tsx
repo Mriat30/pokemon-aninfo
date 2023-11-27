@@ -33,7 +33,7 @@ function Layout() {
                     <Info
                         height={'50px'}
                         width={'50px'}
-                        className='hover:scale-110 duration-300 transform transition-transform rounded-full bg-yellow-500 text-blue-800'
+                        className='hover:scale-110 duration-300 transform transition-transform rounded-full bg-yellow-400 hover:bg-blue-600 hover:text-yellow-400 text-blue-600'
                     />
                 </div>
             </div>
