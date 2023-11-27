@@ -23,14 +23,18 @@ function Layout() {
         <div>
             <div className='flex items-center justify-between'>
                 <nav>
-                    <ul className='space-x-16 flex justify-start items-center'>
+                    <div className='space-x-16 flex justify-start items-center'>
                         {navItems.map(item => (
                             <NavItem name={item.name} icon={item.icon} link={item.link} iconOpen={item.iconOpen} />
                         ))}
-                    </ul>
+                    </div>
                 </nav>
-                <div>
-                    <Info height={'50px'} width={'50px'} className=' rounded-full bg-yellow-500 text-blue-800' />
+                <div className='cursor-pointer'>
+                    <Info
+                        height={'50px'}
+                        width={'50px'}
+                        className='hover:scale-110 duration-300 transform transition-transform rounded-full bg-yellow-500 text-blue-800'
+                    />
                 </div>
             </div>
         </div>

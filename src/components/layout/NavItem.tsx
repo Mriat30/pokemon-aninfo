@@ -15,13 +15,16 @@ function NavItem(props: NavItemProps) {
 
     return (
         <Link to={link}>
-            <li
-                className='hover:underline hover:underline-offset-8 hover:decoration-primary hover:decoration-2 cursor-pointer'
+            <div
+                className='cursor-pointer '
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => setIsHovered(false)}
             >
-                <img src={isHovered ? iconOpen : icon} className='w-full h-[50px]' />
-            </li>
+                <img
+                    src={isHovered ? iconOpen : icon}
+                    className='w-[100px] h-[50px] hover:scale-110 duration-300 transform transition-transform'
+                />
+            </div>
         </Link>
     )
 }
