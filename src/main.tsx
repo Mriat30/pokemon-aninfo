@@ -13,6 +13,14 @@ const router = createBrowserRouter([
         element: <App />
     },
     {
+        path: '/pokedex',
+        element: <>Pokedex</>
+    },
+    {
+        path: '/map',
+        element: <>Map</>
+    },
+    {
         path: '/pokemones/:name',
         element: <PokemonPage />
     },
