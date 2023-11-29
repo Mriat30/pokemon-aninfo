@@ -25,7 +25,7 @@ const badgeVariants = cva('inline-flex items-center rounded-full text-md font-se
             bug: 'bg-[#729f3f] text-white',
             dragon: 'bg-gradient-to-b to-50% from-50% from-[#53a4cf] to-[#f16e57] text-white',
             ground: 'bg-gradient-to-b to-50% from-50% from-[#f7de3f] to-[#ab9842] text-black',
-            psychic: 'bg-[#f366b9] text-black',
+            psychic: 'bg-[#f366b9] text-white',
             steel: 'bg-[#9eb7b8] text-black',
             dark: 'bg-[#707070] text-white',
             electric: 'bg-[#eed535] text-black',
