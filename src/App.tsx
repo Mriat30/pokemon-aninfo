@@ -1,11 +1,12 @@
+import { Pokemon } from 'pokenode-ts'
+import { useEffect, useState } from 'react'
+import { api } from './lib/pokeapi'
 import { Pokemon, PokemonClient } from 'pokenode-ts'
 import { useEffect, useState } from 'react'
 import Background from './components/layout/Background'
 import Layout from './components/layout/Layout'
 
 function App() {
-    const api = new PokemonClient()
-
     const [pokemon, setPokemon] = useState<Pokemon>()
 
     useEffect(() => {
