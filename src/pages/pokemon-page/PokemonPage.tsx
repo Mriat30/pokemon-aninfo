@@ -4,6 +4,7 @@ import {api} from "@/lib/pokeapi";
 import {FlavorText, NamedAPIResource, Pokemon, TypeRelations} from "pokenode-ts";
 import {Skeleton} from "@/components/ui/skeleton";
 import {Badge} from "@/components/ui/badge";
+import {Progress} from "@/components/ui/progress";
 
 export const PokemonPage = () => {
     let { name } = useParams()
@@ -80,9 +81,11 @@ export const PokemonPage = () => {
                                 </div>
                                 <div className='bg-[#dbdbdb] p-6 border rounded-md mt-4'>
                                     {pokemon.stats.map((stat, idx) => (
-                                        <div key={idx}>
-                                            {stat.stat.name}
-                                            {stat.base_stat}
+                                        <div key={idx} className='flex flex-row items-center justify-center'>
+                                            <div className='basis-1/5'>{stat.stat.name.charAt(0).toUpperCase() + stat.stat.name.slice(1)}</div>
+                                            <div className='basis-3/5'>
+                                                <Progress max={200} value={stat.base_stat} />
+                                            </div>
                                         </div>
                                     ))}
                                 </div>
