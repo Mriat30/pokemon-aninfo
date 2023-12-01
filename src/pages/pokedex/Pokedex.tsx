@@ -27,7 +27,7 @@ export const Pokedex = () => {
                 ))
                 :
                 pokemones.map(pokemon => (
-                <div className='col-span-3 hover:cursor-pointer rounded border-2 border-blue-400 shadow-2xl hover:shadow-lg hover:scale-105 hover:duration-150'>
+                <div className='col-span-3 hover:cursor-pointer rounded border-2 shadow-2xl hover:shadow-lg hover:scale-105 hover:duration-150'>
                     <Link to={`${pokemon.name}`}>
                         <div className='space-y-2'>
                             <div className='bg-[#f2f2f2] rounded-lg'>

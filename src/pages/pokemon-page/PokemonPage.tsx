@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import {api} from "@/lib/pokeapi";
-import {FlavorText, NamedAPIResource, Pokemon, TypeRelations} from "pokenode-ts";
+import {FlavorText, Genus, NamedAPIResource, Pokemon, TypeRelations} from "pokenode-ts";
 import {Skeleton} from "@/components/ui/skeleton";
 import {Badge} from "@/components/ui/badge";
 import {Progress} from "@/components/ui/progress";
+import {Alert, AlertDescription, AlertTitle} from "@/components/ui/alert";
 
 export const PokemonPage = () => {
     let { name } = useParams()
@@ -12,6 +13,7 @@ export const PokemonPage = () => {
     const [pokemon, setPokemon] = useState<Pokemon>()
     const [cargando, setCargando] = useState<boolean>(false)
     const [descripcion, setDescripcion] = useState<FlavorText>()
+    const [categoria, setCategoria] = useState<Genus>()
     const [debilidadesYFortalezas, setDebilidadesYFortalezas] = useState<TypeRelations[]>()
     const [debilidades, setDebilidades] = useState<NamedAPIResource[]>()
     const [fortalezas, setFortalezas] = useState<NamedAPIResource[]>()
@@ -22,7 +24,10 @@ export const PokemonPage = () => {
                 .then(data => {
                     setPokemon(data)
                     api.getPokemonSpeciesByName(data.name)
-                        .then((res) => setDescripcion(res.flavor_text_entries.find(entry => entry.language.name === 'en')))
+                        .then((res) => {
+                            setDescripcion(res.flavor_text_entries.find(entry => entry.language.name === 'en'))
+                            setCategoria(res.genera.find(cat => cat.language.name === 'en'))
+                        })
                     
                     let tempTypes: TypeRelations[] = []
                     data.types.map((pokemon) => {
@@ -36,7 +41,6 @@ export const PokemonPage = () => {
                 .finally(() => setCargando(false))
         }
     }
-
     useEffect(() => {
         cargarDatos()
     }, [name])
@@ -63,45 +67,47 @@ export const PokemonPage = () => {
 
     return (
         <div className='h-full'>
-            {cargando ?
-                <div className='text-center'>
-                    <Skeleton className="w-[600px] h-[600px]"/>
+            {(cargando || !pokemon || !descripcion || !debilidadesYFortalezas || !categoria) ?
+                <div className='flex justify-center space-y-4 flex-col'>
+                    {
+                        Array.from({length: 20}).map(() => <Skeleton className="w-full h-[15px]"/>)
+                    }
                 </div>
                 :
-                pokemon && descripcion && debilidadesYFortalezas &&
+                pokemon && descripcion && debilidadesYFortalezas && categoria &&
                 <>
-                    <div className='text-2xl font-semibold'>
+                    <div className='text-[32px] font-semibold'>
                         <p className='text-center'>{pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)}</p>
                     </div>
                     <div className='flex flex-row items-center justify-center h-full pt-6'>
                         <div className='grid grid-cols-2 gap-4'>
                             <div className='pr-2'>
-                                <div className='bg-[#f2f2f2] rounded-lg'>
-                                    <img src={pokemon.sprites.other?.['official-artwork'].front_default || ''} />
+                                <div className='bg-[#f2f2f2] rounded-lg flex justify-center'>
+                                    <img src={pokemon.sprites.other?.['official-artwork'].front_default || ''}/>
                                 </div>
                                 <div className='bg-[#dbdbdb] p-6 border rounded-md mt-4'>
                                     {pokemon.stats.map((stat, idx) => (
                                         <div key={idx} className='flex flex-row items-center justify-center'>
-                                            <div className='basis-1/5 font-medium text-lg'>{stat.stat.name.charAt(0).toUpperCase() + stat.stat.name.slice(1)}</div>
-                                            <div className='basis-3/5'>
-                                                <Progress max={200} value={stat.base_stat} />
+                                            <div className='basis-1/4 font-medium text-lg'>{stat.stat.name.charAt(0).toUpperCase() + stat.stat.name.slice(1)}</div>
+                                            <div className='basis-3/4'>
+                                                <Progress max={200} value={((stat.base_stat)/(200))*100} />
                                             </div>
                                         </div>
                                     ))}
                                 </div>
                             </div>
                             <div>
-                                <div>
-                                    {descripcion.flavor_text}
+                                <div className='w-4/5'>
+                                    {descripcion.flavor_text.replace('\f', ' ')}
                                 </div>
-                                <div className='mt-4 bg-[#359cf0] p-6 border rounded-md grid grid-cols-2 justify-between gap-4'>
+                                <div className='mt-4 bg-[#359cf0] p-6 border rounded-md grid grid-cols-2 gap-4 w-4/5'>
                                     <div>
                                         <p className='text-white text-lg font-medium'>Altura</p>
                                         <p className={'font-medium'}>{`${(pokemon.height/10).toFixed(1)} m`}</p>
                                     </div>
                                     <div>
                                         <p className='text-white text-lg font-medium'>Categoria</p>
-                                        <p className={'font-medium'}>-</p>
+                                        <p className={'font-medium'}>{categoria.genus.replace('Pokémon', '')}</p>
                                     </div>
                                     <div>
                                         <p className='text-white text-lg font-medium'>Peso</p>
@@ -113,7 +119,7 @@ export const PokemonPage = () => {
                                     </div>
                                     <div>
                                         <p className='text-white text-lg font-medium'>Sexo</p>
-                                        <img className='h-[35px] w-[35px] pt-2'
+                                        <img className='h-[40px] w-[40px] pt-2'
                                              src='../../../public/images/gender-intersex-thin-svgrepo-com.svg'/>
                                     </div>
                                 </div>
@@ -122,45 +128,60 @@ export const PokemonPage = () => {
                                         <p className='text-xl font-semibold'>
                                             Tipo
                                         </p>
-                                        <div className='grid grid-cols-3 gap-4 pt-4'>
-                                            <div className='space-x-2'>
+                                        <div className='flex flex-wrap w-1/2 pt-4 items-center'>
                                                 {pokemon.types.map(type => (
-                                                    <Badge size='medium' type={type.type.name}>
-                                                        {type.type.name.charAt(0).toUpperCase() + type.type.name.slice(1)}
-                                                    </Badge>
+                                                        <Badge size='medium' type={type.type.name} className='mb-2 mr-2'>
+                                                            {type.type.name.charAt(0).toUpperCase() + type.type.name.slice(1)}
+                                                        </Badge>
                                                 ))}
-                                            </div>
                                         </div>
                                     </div>
                                     <div className='pt-4'>
                                         <p className='text-xl font-semibold'>
                                             Debilidades
                                         </p>
-                                        <div className='grid grid-cols-3 gap-4 pt-4'>
-                                            <div className='space-x-2 space-y-2'>
-                                                {debilidades && debilidades.map(type => (
-                                                        <Badge size='medium' type={type.name}>
-                                                            {type.name.charAt(0).toUpperCase() + type.name.slice(1)}
-                                                        </Badge>
-                                                    ))
-                                                }
-                                            </div>
-                                        </div>
+                                        {
+                                            debilidades && debilidades.length !== 0 ?
+                                                <div className='flex flex-wrap w-1/2 pt-4 items-center'>
+                                                    {debilidades.map(type => (
+                                                            <Badge size='medium' type={type.name} className='mb-2 mr-2'>
+                                                                {type.name.charAt(0).toUpperCase() + type.name.slice(1)}
+                                                            </Badge>
+                                                        ))}
+                                                </div>
+                                                :
+                                                <Alert variant='primary'>
+                                                    <AlertTitle>Sin debilidades</AlertTitle>
+                                                    <AlertDescription>
+                                                        ¡Tu pokémon no tiene ninguna debilidad!
+                                                    </AlertDescription>
+                                                </Alert>
+                                        }
                                     </div>
                                     <div className='pt-4'>
                                         <p className='text-xl font-semibold'>
                                             Fuerte Contra
                                         </p>
-                                        <div className='grid grid-cols-3 gap-4 pt-4'>
-                                            <div className='space-x-2 space-y-2'>
-                                                {fortalezas && fortalezas.map(type => (
-                                                    <Badge size='medium' type={type.name}>
-                                                        {type.name.charAt(0).toUpperCase() + type.name.slice(1)}
-                                                    </Badge>
-                                                ))
-                                                }
-                                            </div>
-                                        </div>
+                                        {
+                                            fortalezas && fortalezas.length !== 0 ?
+                                                <div className='flex flex-wrap w-1/2 pt-4 items-center'>
+                                                    {fortalezas.map(type => (
+                                                        <Badge size='medium' type={type.name} className='mb-2 mr-2'>
+                                                            {type.name.charAt(0).toUpperCase() + type.name.slice(1)}
+                                                        </Badge>
+                                                    ))
+                                                    }
+                                                </div>
+                                                :
+                                                <div className='w-2/3 pt-4'>
+                                                    <Alert variant='destructive'>
+                                                        <AlertTitle>Sin fortalezas</AlertTitle>
+                                                        <AlertDescription>
+                                                            Ups... tu pokémon no tiene ninguna ventaja
+                                                        </AlertDescription>
+                                                    </Alert>
+                                                </div>
+                                        }
                                     </div>
                                 </div>
                             </div>

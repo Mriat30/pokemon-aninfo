@@ -10,19 +10,21 @@ import {PokemonPage} from "@/pages/pokemon-page/PokemonPage";
 const router = createBrowserRouter([
     {
         path: '/',
-        element: <App />
-    },
-    {
-        path: '/map',
-        element: <>Map</>
-    },
-    {
-        path: '/pokedex/:name',
-        element: <PokemonPage />
-    },
-    {
-        path: '/pokedex',
-        element: <Pokedex />
+        element: <App />,
+        children: [
+            {
+            path: '/map',
+            element: <>Map</>
+        },
+            {
+                path: '/pokedex/:name',
+                element: <PokemonPage />
+            },
+            {
+                path: '/pokedex',
+                element: <Pokedex />
+            }
+            ]
     }
 ])
 
