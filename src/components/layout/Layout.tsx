@@ -1,5 +1,6 @@
 import { Info } from 'lucide-react'
 import NavItem from './NavItem'
+import {ReactNode} from "react";
 
 const navItems = [
     {
@@ -18,7 +19,11 @@ const navItems = [
 
 // bg-[#2b71b2]public/images/map.svg]
 
-function Layout() {
+interface LayoutProps {
+    children: ReactNode
+}
+
+function Layout({children}: LayoutProps) {
     return (
         <div>
             <div className='flex items-center justify-between'>
@@ -36,6 +41,9 @@ function Layout() {
                         className='hover:scale-110 duration-300 transform transition-transform rounded-full bg-yellow-400 hover:bg-blue-600 hover:text-yellow-400 text-blue-600'
                     />
                 </div>
+            </div>
+            <div className='mt-8'>
+                {children}
             </div>
         </div>
     )
