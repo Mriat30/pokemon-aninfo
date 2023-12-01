@@ -68,13 +68,82 @@ export const PokemonPage = () => {
     return (
         <div className='h-full'>
             {(cargando || !pokemon || !descripcion || !debilidadesYFortalezas || !categoria) ?
-                <div className='flex justify-center space-y-4 flex-col'>
-                    {
-                        Array.from({length: 20}).map(() => <Skeleton className="w-full h-[15px]"/>)
-                    }
-                </div>
-                :
-                pokemon && descripcion && debilidadesYFortalezas && categoria &&
+                <>
+                        {/*
+                            <div className='flex justify-center space-y-4 flex-col'>
+                            Array.from({length: 20}).map(() => <Skeleton className="w-full h-[15px]"/>)
+                            </div>
+                        */}
+                        <div className='mb-10'>
+                            <div className='flex justify-center'>
+                                <Skeleton className="w-[120px] h-[40px]"/>
+                            </div>
+                            <div className='flex flex-row items-center justify-center h-full pt-6'>
+                                <div className='grid grid-cols-2 gap-4'>
+                                    <div className='pr-2'>
+                                        <div className='rounded-lg'>
+                                            <Skeleton className="w-[410px] h-[450px]"/>
+                                        </div>
+                                        <div className='bg-[#dbdbdb] p-6 border rounded-md mt-4 flex justify-center space-y-4 flex-col'>
+                                            {Array.from({length: 6}).map(() => <Skeleton className="w-full h-[20px]"/>)}
+                                        </div>
+                                    </div>
+                                    <div className='space-y-4'>
+                                        <div className='flex justify-center space-y-2 flex-col'>
+                                            {Array.from({length: 3}).map(() => <Skeleton className="w-4/5 h-[15px] "/>)}
+                                        </div>
+                                        <div className='bg-[#dbdbdb] p-6 border rounded-md grid grid-cols-2 gap-4 w-4/5'>
+                                            <div className='space-y-3'>
+                                                <Skeleton className='w-[65px] h-[18px]'/>
+                                                <Skeleton className='w-[50px] h-[15px]'/>
+                                            </div>
+                                            <div className='space-y-3'>
+                                                <Skeleton className='w-[80px] h-[18px]'/>
+                                                <Skeleton className='w-[50px] h-[15px]'/>
+                                            </div>
+                                            <div className='space-y-3'>
+                                                <Skeleton className='w-[55px] h-[18px]'/>
+                                                <Skeleton className='w-[50px] h-[15px]'/>
+                                            </div>
+                                            <div className='space-y-3'>
+                                                <Skeleton className='w-[80px] h-[18px]'/>
+                                                <Skeleton className='w-[50px] h-[15px]'/>
+                                            </div>
+                                            <div className='space-y-3'>
+                                                <Skeleton className='w-[55px] h-[18px]'/>
+                                                <Skeleton className='h-8 w-8 rounded-full'/>
+                                            </div>
+                                        </div>
+
+                                        <div className='space-y-3 pt-4'>
+                                            <div className='pt-3'>
+                                                <Skeleton className='w-[65px] h-[25px]'/>
+                                                <div className='flex items-center gap-2 pt-2'>
+                                                    <Skeleton className='h-[22px] w-[90px] rounded-3xl'/>
+                                                    <Skeleton className='h-[22px] w-[90px] rounded-3xl'/>
+                                                </div>
+                                            </div>
+                                            <div className='pt-3'>
+                                                <Skeleton className='w-[100px] h-[25px]'/>
+                                                <div className='flex flex-wrap items-center gap-2 pt-2 w-1/2'>
+                                                {Array.from({length: 4}).map(() => <Skeleton className='h-[22px] w-[80px] rounded-3xl'/>)}
+                                                </div>
+                                            </div>
+                                            <div className='pt-3'>
+                                                <Skeleton className='w-[110px] h-[25px]'/>
+                                                <div className='flex items-center gap-2 pt-2'>
+                                                    <Skeleton className='h-[22px] w-[90px] rounded-3xl'/>
+                                                    <Skeleton className='h-[22px] w-[90px] rounded-3xl'/>
+                                                </div>        
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </>
+                        :
+                        pokemon && descripcion && debilidadesYFortalezas && categoria &&
                 <>
                     <div className='text-[32px] font-semibold'>
                         <p className='text-center'>{pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)}</p>
@@ -142,7 +211,7 @@ export const PokemonPage = () => {
                                         </p>
                                         {
                                             debilidades && debilidades.length !== 0 ?
-                                                <div className='flex flex-wrap w-1/2 pt-4 items-center'>
+                                                <div className='flex flex-wrap 2xl:w-1/2 md:w-3/4 pt-4 items-center'>
                                                     {debilidades.map(type => (
                                                             <Badge size='medium' type={type.name} className='mb-2 mr-2'>
                                                                 {type.name.charAt(0).toUpperCase() + type.name.slice(1)}
@@ -164,7 +233,7 @@ export const PokemonPage = () => {
                                         </p>
                                         {
                                             fortalezas && fortalezas.length !== 0 ?
-                                                <div className='flex flex-wrap w-1/2 pt-4 items-center'>
+                                                <div className='flex flex-wrap 2xl:w-1/2 md:w-3/4 pt-4 items-center'>
                                                     {fortalezas.map(type => (
                                                         <Badge size='medium' type={type.name} className='mb-2 mr-2'>
                                                             {type.name.charAt(0).toUpperCase() + type.name.slice(1)}
