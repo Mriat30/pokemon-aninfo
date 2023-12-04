@@ -47,7 +47,7 @@ export const Pokedex = () => {
             {cargando ?
                 Array.from({length: 16}).map(() => (
                     <div className='col-span-3 rounded border-2 shadow-2xl'>
-                        <Skeleton className="w-full h-[300px]" />
+                        <Skeleton className="w-full md:h-[300px] 2xl:h-[385px]" />
                     </div>
                 ))
                 :
@@ -55,7 +55,7 @@ export const Pokedex = () => {
                 <div className='col-span-3 hover:cursor-pointer rounded border-2 shadow-2xl hover:shadow-lg hover:scale-105 hover:duration-150'>
                     <Link to={`${pokemon.name}`}>
                         <div className='space-y-2'>
-                            <div className='bg-[#f2f2f2] rounded-lg flex justify-center md:h-[225px] 2xl:h-3/4 items-center'>
+                            <div className='bg-[#f2f2f2] rounded-lg flex justify-center md:h-[225px] 2xl:h-[300px] items-center'>
                                 <img src={pokemon.sprites.other?.['official-artwork'].front_default || ''} onLoad={() => handleImageLoad(pokemon.id)}/>
                                 {!pokemon.loaded && <div className="w-16 h-16 border-t-4 border-blue-500 border-solid rounded-full animate-spin"/>}
                             </div>

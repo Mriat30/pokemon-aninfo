@@ -69,22 +69,17 @@ export const PokemonPage = () => {
         <div className='h-full'>
             {(cargando || !pokemon || !descripcion || !debilidadesYFortalezas || !categoria) ?
                 <>
-                        {/*
-                            <div className='flex justify-center space-y-4 flex-col'>
-                            Array.from({length: 20}).map(() => <Skeleton className="w-full h-[15px]"/>)
-                            </div>
-                        */}
-                        <div className='mb-10'>
+                        <div className='mb-10 2xl:mt-10'>
                             <div className='flex justify-center'>
-                                <Skeleton className="w-[120px] h-[40px]"/>
+                                <Skeleton className="md:w-[120px] h-[40px] 2xl:w-[160px]"/>
                             </div>
                             <div className='flex flex-row items-center justify-center h-full pt-6'>
                                 <div className='grid grid-cols-2 gap-4'>
                                     <div className='pr-2'>
                                         <div className='rounded-lg'>
-                                            <Skeleton className="w-[410px] h-[450px]"/>
+                                            <Skeleton className="md:w-[410px] md:h-[450px] 2xl:w-[590px] 2xl:h-[465px]"/>
                                         </div>
-                                        <div className='bg-[#dbdbdb] p-6 border rounded-md mt-4 flex justify-center space-y-4 flex-col'>
+                                        <div className='bg-[#dbdbdb] p-6 border rounded-md mt-4 flex justify-center space-y-2 flex-col'>
                                             {Array.from({length: 6}).map(() => <Skeleton className="w-full h-[20px]"/>)}
                                         </div>
                                     </div>
@@ -94,23 +89,23 @@ export const PokemonPage = () => {
                                         </div>
                                         <div className='bg-[#dbdbdb] p-6 border rounded-md grid grid-cols-2 gap-4 w-4/5'>
                                             <div className='space-y-3'>
-                                                <Skeleton className='w-[65px] h-[18px]'/>
+                                                <Skeleton className='w-[70px] h-[18px]'/>
                                                 <Skeleton className='w-[50px] h-[15px]'/>
                                             </div>
                                             <div className='space-y-3'>
-                                                <Skeleton className='w-[80px] h-[18px]'/>
+                                                <Skeleton className='w-[85px] h-[18px]'/>
                                                 <Skeleton className='w-[50px] h-[15px]'/>
                                             </div>
                                             <div className='space-y-3'>
-                                                <Skeleton className='w-[55px] h-[18px]'/>
+                                                <Skeleton className='w-[60px] h-[18px]'/>
                                                 <Skeleton className='w-[50px] h-[15px]'/>
                                             </div>
                                             <div className='space-y-3'>
-                                                <Skeleton className='w-[80px] h-[18px]'/>
+                                                <Skeleton className='w-[85px] h-[18px]'/>
                                                 <Skeleton className='w-[50px] h-[15px]'/>
                                             </div>
                                             <div className='space-y-3'>
-                                                <Skeleton className='w-[55px] h-[18px]'/>
+                                                <Skeleton className='w-[60px] h-[18px]'/>
                                                 <Skeleton className='h-8 w-8 rounded-full'/>
                                             </div>
                                         </div>
