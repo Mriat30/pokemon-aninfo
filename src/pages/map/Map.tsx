@@ -22,7 +22,7 @@ export const Map = () => {
           {ubicaciones.map((ubicacion) => (
             <Link key= {ubicacion.name} to={`/map/${ubicacion.name}`}>
               <div
-                className="flex w-12 h-12 bg-transparent border-none outline-none shadow-2xl hover:cursor-pointer hover:shadow-lg hover:scale-125 hover:duration-150"
+                className="flex w-[40px] h-[47px] bg-transparent border-none outline-none shadow-2xl hover:cursor-pointer hover:shadow-lg hover:scale-125 hover:duration-150"
                 style={{ top: ubicacion.top, left: ubicacion.left, cursor: 'pointer', position: 'absolute' }}
               >
                 <img src={pin} className="w-full h-full" />
