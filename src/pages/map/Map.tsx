@@ -27,8 +27,8 @@ const ubicaciones: Ubicacion[] = [
   },
   { 
     name: 'Costas Turbulentas',
-    top: '75%',
-    left: '30%',
+    top: '83%',
+    left: '28%',
     image: '/public/ubicaciones/costas_turbulentas.jpg',
     description: 'Sinuosas aguas donde se observan pokémones de tipo Agua y Aire'
   },
@@ -50,8 +50,22 @@ const ubicaciones: Ubicacion[] = [
     top: '45%',
     left: '10%',
     image: 'public/ubicaciones/volcan.jpg',
-    description: 'Zona muy calurosa. ¡Hábitat natural para Pokémon de tipo fuego!'
-}
+    description: 'Zona muy calurosa. ¡Hábitat natural para pokémones de tipo Fuego, Roca y Dragon!'
+  },
+  {
+    name: 'Arena de combate',
+    top: '50%',
+    left: '47%',
+    image: 'public/ubicaciones/arena.jpg',
+    description: 'Zona de combate. ¡Aqui puedes pelear contra pokémones de cualquier tipo!'
+  },
+  {
+    name: 'Cueva tenebrosa',
+    top: '10%',
+    left: '46%',
+    image: 'public/ubicaciones/cueva.jpg',
+    description: 'Cueva oscura donde puedes encontrarte pokémones de tipo Fantasma y Siniestro'
+  }
 ];
 
 export const Map = () => {
