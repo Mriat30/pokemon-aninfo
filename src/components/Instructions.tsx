@@ -1,0 +1,95 @@
+import { Button } from '@/components/ui/button'
+import { Dialog, DialogContent, DialogClose, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { useState } from 'react'
+import {useNavigate} from "react-router-dom";
+
+type InstructionsProps = {
+    open: boolean
+    setOpen(open: boolean): void
+}
+
+function Instructions({ open, setOpen }: InstructionsProps) {
+    const [currentPage, setCurrentPage] = useState(0)
+    const navigate = useNavigate()
+
+    const pages = [
+        {
+            title: 'Instrucciones del juego',
+            content:
+                '¡Bienvenido a Mundo Pokémon! Estás por empezar una apasionante aventura, llena de retos y desafíos. De ahora en más, serás un entrenador de Pokémones. Por ahora, podrás explorar el mundo y aprender sobre las curiosas criaturas que pueblan este planeta.'
+        },
+        {
+            title: 'Pokédex',
+            content: (
+                <>
+                    <p className='text-black'>
+                        En la pokédex vas a encontrar tus pokémones y vas a poder ver información de cada uno de ellos.
+                    </p>
+                </>
+            )
+        },
+        {
+            title: 'Mapa',
+            content: (
+                <>
+                    <p className='text-black'>
+                        En el mapa vas a encontrar ubicaciones en las que vas a poder luchar contra otros pokémones para
+                        ganártelos. En cada una de las ubicaciones vas a encontrar distintos pokémones.
+                    </p>
+                </>
+            )
+        }
+    ]
+
+    const handleNextPage = () => {
+        setCurrentPage(currPage => Math.min(currPage + 1, pages.length - 1))
+    }
+
+    const handlePrevPage = () => {
+        setCurrentPage(currPage => Math.max(currPage - 1, 0))
+    }
+
+    const { title, content } = pages[currentPage]
+
+    return (
+        <>
+            <Dialog open={open} onOpenChange={setOpen}>
+                <DialogContent className='space-y-3'>
+                    <DialogHeader className='space-y-4'>
+                        <DialogTitle className='flex flex-row items-center space-x-4 text-xl'>
+                            <img src='pokebola.svg' width={40} height={40} />
+                            <h1>{title}</h1>
+                        </DialogTitle>
+                    </DialogHeader>
+                    <div>{content && <div>{content}</div>}</div>
+                    <DialogFooter className='grid grid-cols-2 w-full'>
+                        <div className='justify-self-start'>
+                            {currentPage > 0 && <Button variant={'outline'}  onClick={handlePrevPage} className='bg-[#40d485] text-white hover:bg-white hover:text-[#40d485]'>
+                                Anterior
+                            </Button>}
+                        </div>
+                        <div className='justify-self-end'>
+                            {currentPage < pages.length - 1 ? (
+                                <Button type='button' variant={'outline'} className='bg-[#40d485] text-white hover:bg-white hover:text-[#40d485]' onClick={handleNextPage}>
+                                    Siguiente
+                                </Button>
+                            ) : (
+                                <DialogClose asChild>
+                                    <Button type='submit'
+                                            variant={'outline'}
+                                            className='bg-[#40d485] text-white hover:bg-white hover:text-[#40d485]'
+                                            onClick={() => {navigate('/pokedex')}}
+                                    >
+                                        Finalizar
+                                    </Button>
+                                </DialogClose>
+                            )}
+                        </div>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
+        </>
+    )
+}
+
+export default Instructions
