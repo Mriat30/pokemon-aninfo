@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogClose, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { useState } from 'react'
+import {useNavigate} from "react-router-dom";
 
 type InstructionsProps = {
     open: boolean
@@ -9,6 +10,7 @@ type InstructionsProps = {
 
 function Instructions({ open, setOpen }: InstructionsProps) {
     const [currentPage, setCurrentPage] = useState(0)
+    const navigate = useNavigate()
 
     const pages = [
         {
@@ -52,7 +54,7 @@ function Instructions({ open, setOpen }: InstructionsProps) {
     return (
         <>
             <Dialog open={open} onOpenChange={setOpen}>
-                <DialogContent className=' space-y-3'>
+                <DialogContent className='space-y-3'>
                     <DialogHeader className='space-y-4'>
                         <DialogTitle className='flex flex-row items-center space-x-4 text-xl'>
                             <img src='pokebola.svg' width={40} height={40} />
@@ -62,16 +64,24 @@ function Instructions({ open, setOpen }: InstructionsProps) {
                     <div>{content && <div>{content}</div>}</div>
                     <DialogFooter className='grid grid-cols-2 w-full'>
                         <div className='justify-self-start'>
-                            {currentPage > 0 && <Button onClick={handlePrevPage}>Anterior</Button>}
+                            {currentPage > 0 && <Button variant={'outline'}  onClick={handlePrevPage} className='bg-[#40d485] text-white hover:bg-white hover:text-[#40d485]'>
+                                Anterior
+                            </Button>}
                         </div>
                         <div className='justify-self-end'>
                             {currentPage < pages.length - 1 ? (
-                                <Button type='button' onClick={handleNextPage}>
+                                <Button type='button' variant={'outline'} className='bg-[#40d485] text-white hover:bg-white hover:text-[#40d485]' onClick={handleNextPage}>
                                     Siguiente
                                 </Button>
                             ) : (
                                 <DialogClose asChild>
-                                    <Button type='submit'>Finalizar</Button>
+                                    <Button type='submit'
+                                            variant={'outline'}
+                                            className='bg-[#40d485] text-white hover:bg-white hover:text-[#40d485]'
+                                            onClick={() => {navigate('/pokedex')}}
+                                    >
+                                        Finalizar
+                                    </Button>
                                 </DialogClose>
                             )}
                         </div>
