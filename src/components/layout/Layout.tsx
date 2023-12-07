@@ -1,6 +1,7 @@
 import { Info } from 'lucide-react'
 import NavItem from './NavItem'
-import {ReactNode} from "react";
+import {ReactNode, useState} from "react";
+import {Dialog, DialogContent, DialogHeader, DialogTitle} from "@/components/ui/dialog";
 
 const navItems = [
     {
@@ -17,13 +18,36 @@ const navItems = [
     }
 ] as const
 
-// bg-[#2b71b2]public/images/map.svg]
 
 interface LayoutProps {
     children: ReactNode
 }
 
 function Layout({children}: LayoutProps) {
+    const [open, setOpen] = useState<boolean>(false)
+    
+    const getTitle = () => {
+        if (window.location.toString().includes('/map')) return 'Instrucciones del mapa'
+        else if (window.location.toString().includes('/pokedex')) return 'Instrucciones de la pokédex'
+        else return '¿De qué trata Mundo Pokémon?'
+    }
+    
+    const getContent = () => {
+        if (window.location.toString().includes('/map')) return 'Presionando sobre cada ubicación podrás ver su información y viajar hacia ella para enfrentar pokémones.'
+        else if (window.location.toString().includes('/pokedex')) return 'En la pokédex vas a encontrar tus pokémones y ver sus tipos.'
+        else return '¡Bienvenido a Mundo Pokémon! Estás por empezar una apasionante aventura, llena de retos y desafíos. De ahora en más, serás un entrenador de Pokémones. Por ahora, podrás explorar el mundo y aprender sobre las curiosas criaturas que pueblan este planeta.'
+    }
+    
+    const getImage = () => {
+        if (window.location.toString().includes('/map')) return '/images/map.png'
+        else if (window.location.toString().includes('/pokedex')) return '/images/pokedex.png'
+        else return ''
+    }
+    
+    const title = getTitle()
+    const content = getContent()
+    const imgSrc = getImage()
+    
     return (
         <div>
             <div className='flex items-center justify-between'>
@@ -34,7 +58,7 @@ function Layout({children}: LayoutProps) {
                         ))}
                     </div>
                 </nav>
-                <div className='cursor-pointer'>
+                <div className='cursor-pointer' onClick={() => {setOpen(true)}}>
                     <Info
                         height={'50px'}
                         width={'50px'}
@@ -45,6 +69,31 @@ function Layout({children}: LayoutProps) {
             <div className='mt-8'>
                 {children}
             </div>
+            {open &&
+                    <Dialog open={open}
+                            onOpenChange={() => {setOpen(!open)}}
+                    >
+                        <DialogContent className='space-y-3'>
+                            <DialogHeader className='space-y-4'>
+                                <DialogTitle className='flex flex-row items-center space-x-4 text-xl'>
+                                    <img src='/pokebola.svg' width={40} height={40} />
+                                    <h1>{title}</h1>
+                                </DialogTitle>
+                            </DialogHeader>
+                                <p>{content}</p>
+                                <div className='w-full h-full flex flex-wrap space-y-4 justify-center mt-2'>
+                                    <img src={imgSrc}/>
+                                    {
+                                        window.location.toString().includes('/pokedex') &&
+                                        <>
+                                            <p>Clickeando sobre ellos vas a poder ver información y estadísticas de cada uno</p>
+                                            <img src='/images/pokemon-detail.png'/>
+                                        </>
+                                    }
+                                </div>
+                        </DialogContent>
+                    </Dialog>
+            }
         </div>
     )
 }

@@ -1,13 +1,13 @@
 import { Badge } from '@/components/ui/badge'
 import { api } from '@/lib/pokeapi'
 import { Pokemon } from 'pokenode-ts'
-import React, { useEffect, useState } from 'react'
+import {useEffect, useState} from 'react'
 import { Link } from 'react-router-dom'
 import {Skeleton} from "@/components/ui/skeleton";
-
 export const Pokedex = () => {
     const [pokemones, setPokemones] = useState<Pokemon[]>([])
     const [cargando, setCargando] = useState<boolean>(false)
+    
     useEffect(() => {
         const fetchData = async () => {
           setCargando(true);
