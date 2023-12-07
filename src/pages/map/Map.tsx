@@ -37,14 +37,21 @@ const ubicaciones: Ubicacion[] = [
     top: '10%',
     left: '70%',
     image: '/public/ubicaciones/bosque_tupido.jpg',
-    description: 'Bosque abundante de flora y fauna. Hay varios pokémones de tipo Planta, Normal y Fuego'
+    description: 'Bosque abundante de flora y fauna. Hay varios pokémones de tipo Planta y Normal'
   },
   { name: 'Ciudad Plateada',
     top: '75%',
     left: '50%',
     image: 'public/city.jpg',
     description: 'Todo puede pasar. ¡Aquí puedes toparte con cualquier tipo de pokémon!'
-  }
+  },
+  {
+    name: 'Volcan',
+    top: '45%',
+    left: '10%',
+    image: 'public/ubicaciones/volcan.jpg',
+    description: 'Zona muy calurosa. ¡Hábitat natural para Pokémon de tipo fuego!'
+}
 ];
 
 export const Map = () => {
