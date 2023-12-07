@@ -10,7 +10,7 @@ const navItems = [
         link: '/pokedex'
     },
     {
-        name: 'Mapa',
+        name: 'Map',
         icon: '/images/map-open.svg',
         iconOpen: '/images/map-closed.svg',
         link: '/map'
@@ -29,8 +29,8 @@ function Layout({children}: LayoutProps) {
             <div className='flex items-center justify-between'>
                 <nav>
                     <div className='space-x-16 flex justify-start items-center'>
-                        {navItems.map(item => (
-                            <NavItem name={item.name} icon={item.icon} link={item.link} iconOpen={item.iconOpen} />
+                        {navItems.map((item, index) => (
+                            <NavItem key={index} name={item.name} icon={item.icon} link={item.link} iconOpen={item.iconOpen} />
                         ))}
                     </div>
                 </nav>

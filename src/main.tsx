@@ -5,7 +5,9 @@ import './index.css'
 
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { Pokedex } from './pages/pokedex'
-import {PokemonPage} from "@/pages/pokemon-page/PokemonPage";
+import { PokemonPage } from "@/pages/pokemon-page/PokemonPage";
+import { Map } from './pages/map/Map.tsx';
+import { Ubicacion } from './pages/ubicacion/Ubicacion.tsx'
 
 const router = createBrowserRouter([
     {
@@ -14,16 +16,20 @@ const router = createBrowserRouter([
         children: [
             {
             path: '/map',
-            element: <>Map</>
-        },
+            element: <Map />
+            },
             {
-                path: '/pokedex/:name',
-                element: <PokemonPage />
+                path: '/map/:name',
+                element: <Ubicacion />
             },
             {
                 path: '/pokedex',
                 element: <Pokedex />
-            }
+            },
+            {
+                path: '/pokedex/:name',
+                element: <PokemonPage />
+            },
             ]
     }
 ])
