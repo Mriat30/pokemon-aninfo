@@ -1,3 +1,4 @@
-import { PokemonClient } from 'pokenode-ts'
+import { LocationClient, PokemonClient } from 'pokenode-ts'
 
-export const api = new PokemonClient()
+export const pokemonClient = new PokemonClient()
+export const locationClient = new LocationClient()
