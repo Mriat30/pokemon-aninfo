@@ -33,7 +33,7 @@ function Instructions({ open, setOpen }: InstructionsProps) {
                         En la pokédex vas a encontrar tus pokémones y vas a poder ver información de cada uno de ellos.
                     </p>
                     <div className='w-full h-full flex flex-wrap space-y-4 justify-center mt-2'>
-                        <img src='/pokedex.png' />
+                        <img src='/images/pokedex.png' />
                     </div>
                 </>
             )
@@ -47,7 +47,7 @@ function Instructions({ open, setOpen }: InstructionsProps) {
                         ganártelos. En cada una de las ubicaciones vas a encontrar distintos pokémones.
                     </p>
                     <div className='w-full h-full flex flex-wrap space-y-4 justify-center mt-2'>
-                        <img src='/map.png' />
+                        <img src='/images/map.png' />
                     </div>
                 </>
             )

@@ -160,11 +160,11 @@ export const PokemonPage = () => {
                                     </div>
                                     <div className='bg-[#dbdbdb] p-6 border rounded-md mt-4'>
                                         {pokemon.stats.map((stat, idx) => (
-                                            <div key={idx} className='flex flex-row items-center justify-center'>
-                                                <div className='basis-1/4 font-medium text-lg'>
+                                            <div key={idx} className='grid grid-cols-3'>
+                                                <div className='basis-1/4 font-medium text-md whitespace-nowrap col-span-1 self-center'>
                                                     {stat.stat.name.charAt(0).toUpperCase() + stat.stat.name.slice(1)}
                                                 </div>
-                                                <div className='basis-3/4'>
+                                                <div className='basis-3/4 col-span-2 self-center'>
                                                     <Progress max={200} value={(stat.base_stat / 200) * 100} />
                                                 </div>
                                             </div>
