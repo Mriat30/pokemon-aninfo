@@ -82,7 +82,7 @@ function Instructions({ open, setOpen }: InstructionsProps) {
                                     <Button
                                         variant={'outline'}
                                         onClick={handlePrevPage}
-                                        className='bg-[#40d485] text-white hover:bg-white hover:text-[#40d485]'
+                                        className='bg-[#40d485] font-semibold text-white hover:bg-white hover:text-[#40d485] hover:border-[#40d485] hover:border-2'
                                     >
                                         Anterior
                                     </Button>
@@ -93,7 +93,7 @@ function Instructions({ open, setOpen }: InstructionsProps) {
                                     <Button
                                         type='button'
                                         variant={'outline'}
-                                        className='bg-[#40d485] text-white hover:bg-white hover:text-[#40d485]'
+                                        className='bg-[#40d485] font-semibold text-white hover:bg-white hover:text-[#40d485] hover:border-[#40d485] hover:border-2'
                                         onClick={handleNextPage}
                                     >
                                         Siguiente
@@ -103,7 +103,7 @@ function Instructions({ open, setOpen }: InstructionsProps) {
                                         <Button
                                             type='submit'
                                             variant={'outline'}
-                                            className='bg-[#40d485] text-white hover:bg-white hover:text-[#40d485]'
+                                            className='bg-[#40d485] font-semibold text-white hover:bg-white hover:text-[#40d485] hover:border-[#40d485] hover:border-2'
                                             onClick={() => {
                                                 navigate('/pokedex')
                                             }}

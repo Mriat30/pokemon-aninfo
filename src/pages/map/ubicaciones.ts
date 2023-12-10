@@ -51,7 +51,7 @@ export const ubicaciones: Ubicacion[] = [
         real_pokemon_location: 'saffron-city',
         top: '75%',
         left: '50%',
-        image: '/ubicaciones/city.jpg',
+        image: 'ubicaciones/city.jpg',
         description: 'Todo puede pasar. ¡Aquí puedes toparte con cualquier tipo de pokémon!'
     },
     {
