@@ -29,18 +29,21 @@ function Layout({children}: LayoutProps) {
     const getTitle = () => {
         if (window.location.toString().includes('/map')) return 'Instrucciones del mapa'
         else if (window.location.toString().includes('/pokedex')) return 'Instrucciones de la pokédex'
+        else if (window.location.toString().includes('/combate')) return 'Instrucciones del combate'
         else return '¿De qué trata Mundo Pokémon?'
     }
     
     const getContent = () => {
         if (window.location.toString().includes('/map')) return 'Presionando sobre cada ubicación podrás ver su información y viajar hacia ella para enfrentar pokémones.'
         else if (window.location.toString().includes('/pokedex')) return 'En la pokédex vas a encontrar tus pokémones y ver sus tipos.'
+        else if (window.location.toString().includes('/combate')) return '¡En esta sección debes seleccionar que pokémon atacar! Clickea sobre uno de ellos o el botón "Ver" para visualizar sus estadísticas, luego presiona "Atacar" y selecciona tu pokémon para combatirlo!'
         else return '¡Bienvenido a Mundo Pokémon! Estás por empezar una apasionante aventura, llena de retos y desafíos. De ahora en más, serás un entrenador de Pokémones. Por ahora, podrás explorar el mundo y aprender sobre las curiosas criaturas que pueblan este planeta.'
     }
     
     const getImage = () => {
         if (window.location.toString().includes('/map')) return '/images/map.png'
         else if (window.location.toString().includes('/pokedex')) return '/images/pokedex.png'
+        else if (window.location.toString().includes('/combate')) return '/images/combate-dialog.png'
         else return ''
     }
     

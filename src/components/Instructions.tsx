@@ -12,7 +12,7 @@ function Instructions({ open, setOpen }: InstructionsProps) {
     const [currentPage, setCurrentPage] = useState(0)
     const navigate = useNavigate()
     const root: boolean =
-        !window.location.toString().includes('/pokedex') && !window.location.toString().includes('/map')
+        !window.location.toString().includes('/pokedex') && !window.location.toString().includes('/map') && !window.location.toString().includes('/combate')
 
     const pages = [
         {
@@ -48,6 +48,19 @@ function Instructions({ open, setOpen }: InstructionsProps) {
                     </p>
                     <div className='w-full h-full flex flex-wrap space-y-4 justify-center mt-2'>
                         <img src='/images/map.png' />
+                    </div>
+                </>
+            )
+        },
+        {
+            title: 'Combate',
+            content: (
+                <>
+                    <p className='text-black'>
+                        Aquí verás los pokémones contra los que puedes luchar en el destino seleccionado. Presiona "Atacar" para enfrentarte y capturarlo (o salir derrotado)
+                    </p>
+                    <div className='w-full h-full flex flex-wrap space-y-4 justify-center mt-2'>
+                        <img src='/images/combate.png' />
                     </div>
                 </>
             )

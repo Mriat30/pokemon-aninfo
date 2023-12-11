@@ -34,7 +34,7 @@ export const PokemonCard = ({ nameOrId }: { nameOrId: string | number }) => {
             ) : pokemon ? (
                 <div className='hover:cursor-pointer rounded-lg border-2 shadow-2xl hover:shadow-lg hover:scale-105 hover:duration-150 border-none'>
                     <div className='space-y-2'>
-                        <div className='bg-[#f2f2f2] w-full rounded-lg flex justify-center md:h-[225px] 2xl:h-[300px] items-center'>
+                        <div className='bg-[#f2f2f2] w-full rounded-lg flex justify-center md:h-[220px] 2xl:h-[295px] items-center'>
                             <img
                                 src={pokemon.sprites.other?.['official-artwork'].front_default || ''}
                                 onLoad={() => setImageCargando(false)}

@@ -52,7 +52,7 @@ export const Map = () => {
                             </p>
                         </div>
                     </div>
-                    <Link to={`/map/${tooltipInfo.real_pokemon_location}`}>
+                    <Link to={`/combate/${tooltipInfo.real_pokemon_location}`}>
                         <div className='w-full bg-white text-center border rounded-md hover:shadow-lg hover:duration-150 hover:bg-[#ebebeb]'>
                             <p className='text-lg font-medium'>Viajar</p>
                         </div>

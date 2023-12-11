@@ -19,7 +19,7 @@ const router = createBrowserRouter([
                 element: <Map />
             },
             {
-                path: '/map/:location',
+                path: '/combate/:location',
                 element: <UbicacionPage />
             },
             {

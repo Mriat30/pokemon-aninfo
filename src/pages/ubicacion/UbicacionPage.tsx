@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { ubicaciones, Ubicacion } from '../map/ubicaciones'
 import ToggleStats from './ToggleStats'
-import { Button } from '@/components/ui/button'
 import ChoosePokemon from './ChoosePokemon'
 
 export const UbicacionPage = () => {
@@ -16,7 +15,6 @@ export const UbicacionPage = () => {
     useEffect(() => {
         location && locationClient.getLocationAreaByName(location).then(res => setLocationArea(res))
         const ubicacion = ubicaciones.find(u => u.real_pokemon_location === location)
-        console.log(ubicacion)
         ubicacion && setUbicacion(ubicacion)
     }, [location])
 
@@ -34,17 +32,12 @@ export const UbicacionPage = () => {
                 {locationArea?.pokemon_encounters.map(p => {
                     return (
                         <div className='space-y-2 col-span-3 p-4'>
-                            <ToggleStats name={p.pokemon.name} />
-                            <div className='flex justify-center w-full'>
-                                <Button variant='destructive' onClick={() => setOpen(true)}>
-                                    Atacar
-                                </Button>
-                            </div>
+                            <ToggleStats name={p.pokemon.name} setOpen={setOpen}/>
                         </div>
                     )
                 })}
             </div>
-            <ChoosePokemon open={open} />
+            <ChoosePokemon open={open} setOpen={setOpen}/>
         </div>
     )
 }
