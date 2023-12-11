@@ -14,7 +14,7 @@ const InstructionsProvider = ({ children }: { children: ReactNode }) => {
 
     useEffect(() => {
         !read && setOpen(true)
-    }, [])
+    }, [read])
 
     return (
         <InstructionsContext.Provider value={{}}>
