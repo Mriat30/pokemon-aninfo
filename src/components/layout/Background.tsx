@@ -4,7 +4,7 @@ function Background({ children }: { children: ReactNode }) {
         <div
             className='bg-origin-border bg-top bg-cover bg-no-repeat min-w-screen min-h-screen'
             style={{
-                backgroundImage: `url(${'/public/city.jpg'})`
+                backgroundImage: `url(${'/city.jpg'})`
             }}
         >
             <div className='grid grid-cols-12 h-screen w-full overflow-auto'>

@@ -6,9 +6,10 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Badge } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { PokemonType } from '@/components/pokemonType'
 
 export const PokemonPage = () => {
-    let { name } = useParams()
+    const { name } = useParams()
 
     const [pokemon, setPokemon] = useState<Pokemon>()
     const [cargando, setCargando] = useState<boolean>(false)
@@ -197,7 +198,7 @@ export const PokemonPage = () => {
                                             <p className='text-white text-lg font-medium'>Sexo</p>
                                             <img
                                                 className='h-[40px] w-[40px] pt-2'
-                                                src='../../../public/images/gender-intersex-thin-svgrepo-com.svg'
+                                                src='/images/gender-intersex-thin-svgrepo-com.svg'
                                             />
                                         </div>
                                     </div>
@@ -206,7 +207,11 @@ export const PokemonPage = () => {
                                             <p className='text-xl font-semibold'>Tipo</p>
                                             <div className='flex flex-wrap w-1/2 pt-4 items-center'>
                                                 {pokemon.types.map(type => (
-                                                    <Badge size='medium' type={type.type.name} className='mb-2 mr-2'>
+                                                    <Badge
+                                                        size='medium'
+                                                        type={type.type.name as PokemonType}
+                                                        className='mb-2 mr-2'
+                                                    >
                                                         {type.type.name.charAt(0).toUpperCase() +
                                                             type.type.name.slice(1)}
                                                     </Badge>
@@ -218,7 +223,11 @@ export const PokemonPage = () => {
                                             {debilidades && debilidades.length !== 0 ? (
                                                 <div className='flex flex-wrap 2xl:w-1/2 md:w-3/4 pt-4 items-center'>
                                                     {debilidades.map(type => (
-                                                        <Badge size='medium' type={type.name} className='mb-2 mr-2'>
+                                                        <Badge
+                                                            size='medium'
+                                                            type={type.name as PokemonType}
+                                                            className='mb-2 mr-2'
+                                                        >
                                                             {type.name.charAt(0).toUpperCase() + type.name.slice(1)}
                                                         </Badge>
                                                     ))}
@@ -237,7 +246,11 @@ export const PokemonPage = () => {
                                             {fortalezas && fortalezas.length !== 0 ? (
                                                 <div className='flex flex-wrap 2xl:w-1/2 md:w-3/4 pt-4 items-center'>
                                                     {fortalezas.map(type => (
-                                                        <Badge size='medium' type={type.name} className='mb-2 mr-2'>
+                                                        <Badge
+                                                            size='medium'
+                                                            type={type.name as PokemonType}
+                                                            className='mb-2 mr-2'
+                                                        >
                                                             {type.name.charAt(0).toUpperCase() + type.name.slice(1)}
                                                         </Badge>
                                                     ))}
