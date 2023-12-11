@@ -1,4 +1,4 @@
-# Proyecto pokemon web ⚡
+# Proyecto pokémon web ⚡
 
 ### Materia: Análisis de la información - 2C2023
 
@@ -20,7 +20,7 @@ Profesores:
 Se desarrolla el proyecto con la finalidad de poner en práctica las metodologías adquiridas en el transcurso del cuatrimestre además de incorporarar y profundizar conocimientos sobre nuevas tecnologías simulando un ambiente laboral, mediante la autogestión del equipo.
 
 ## Descripción
-El proyecto consta de un sitio web para jugar Pokémon, en donde el usuario se ve representado como un entrenador, pudiendo ver en su Pokédex los Pokémones capturados junto a sus estadísticas y descripciones. Además podrá visualizar un mapa donde puede pelear contra Pokémones de diferentes ubicaciones para capturarlos y añadirlos a su colección.
+El proyecto consta de un sitio web para jugar Pokémon, en donde el usuario se ve representado como un entrenador, pudiendo ver en su pokédex los Pokémones capturados junto a sus estadísticas y descripciones. Además podrá visualizar un mapa donde puede pelear contra Pokémones de diferentes ubicaciones para capturarlos y añadirlos a su colección.
 
 ## Cómo correr el proyecto
 
