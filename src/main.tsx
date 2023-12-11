@@ -4,29 +4,33 @@ import App from './App.tsx'
 import './index.css'
 
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import { PokemonPage } from './PokemonPage.tsx'
 import { Pokedex } from './pages/pokedex'
+import { PokemonPage } from '@/pages/pokemon-page/PokemonPage'
+import { Map } from './pages/map/Map.tsx'
+import { UbicacionPage } from './pages/ubicacion/UbicacionPage.tsx'
 
 const router = createBrowserRouter([
     {
         path: '/',
-        element: <App />
-    },
-    {
-        path: '/pokedex',
-        element: <>Pokedex</>
-    },
-    {
-        path: '/map',
-        element: <>Map</>
-    },
-    {
-        path: '/pokemones/:name',
-        element: <PokemonPage />
-    },
-    {
-        path: '/pokedex',
-        element: <Pokedex />
+        element: <App />,
+        children: [
+            {
+                path: '/map',
+                element: <Map />
+            },
+            {
+                path: '/combate/:location',
+                element: <UbicacionPage />
+            },
+            {
+                path: '/pokedex',
+                element: <Pokedex />
+            },
+            {
+                path: '/pokedex/:name',
+                element: <PokemonPage />
+            }
+        ]
     }
 ])
 
