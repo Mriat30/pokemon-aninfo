@@ -3,6 +3,7 @@ import { Badge } from './ui/badge'
 import { Skeleton } from './ui/skeleton'
 import { Pokemon } from 'pokenode-ts'
 import { pokemonClient } from '@/lib/pokeapi'
+import { PokemonType } from './pokemonType'
 
 export const PokemonCard = ({ nameOrId }: { nameOrId: string | number }) => {
     const [pokemon, setPokemon] = useState<Pokemon>()
@@ -52,7 +53,7 @@ export const PokemonCard = ({ nameOrId }: { nameOrId: string | number }) => {
                             </div>
                             <div className='space-x-2 text-center pb-3'>
                                 {pokemon.types.map(type => (
-                                    <Badge size='medium' type={type.type.name}>
+                                    <Badge size='medium' type={type.type.name as PokemonType}>
                                         {type.type.name.charAt(0).toUpperCase() + type.type.name.slice(1)}
                                     </Badge>
                                 ))}

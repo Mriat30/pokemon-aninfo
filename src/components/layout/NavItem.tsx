@@ -9,7 +9,7 @@ type NavItemProps = {
 }
 
 function NavItem(props: NavItemProps) {
-    const { name, icon, link, iconOpen } = props
+    const { icon, link, iconOpen } = props
 
     const [isHovered, setIsHovered] = useState<boolean>(false)
 
