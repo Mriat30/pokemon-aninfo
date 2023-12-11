@@ -1,5 +1,4 @@
-
-# Proyecto pokemon web ⚡
+# Proyecto pokémon web ⚡
 
 ### Materia: Análisis de la información - 2C2023
 
