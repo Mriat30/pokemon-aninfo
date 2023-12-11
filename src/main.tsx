@@ -11,7 +11,7 @@ import { UbicacionPage } from './pages/ubicacion/UbicacionPage.tsx'
 
 const router = createBrowserRouter([
     {
-        path: '/',
+        path: '/aninfo-pokemon',
         element: <App />,
         children: [
             {
